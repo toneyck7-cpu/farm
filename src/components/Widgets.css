@@ -1,0 +1,321 @@
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.widget-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.map-header {
+  border-bottom: none;
+  margin-bottom: 0.5rem;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Map specific styles */
+.map-container {
+  height: 250px;
+  background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 1rem;
+}
+
+.map-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+}
+
+.plot-marker {
+  position: absolute;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 1);
+  animation: pulse 2s infinite;
+}
+
+.plot-marker.healthy .pulse {
+  background: var(--accent-green);
+  box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+  animation-name: pulse-green;
+}
+
+.plot-marker.warning .pulse {
+  background: var(--accent-orange);
+  box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7);
+  animation-name: pulse-orange;
+}
+
+@keyframes pulse-green {
+  to { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+}
+
+@keyframes pulse-orange {
+  to { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+}
+
+.map-legend {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.healthy { background: var(--accent-green); }
+.dot.warning { background: var(--accent-orange); }
+
+/* Analyzer specific */
+.badge {
+  background: rgba(243, 156, 18, 0.2);
+  color: var(--accent-orange);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.upload-area {
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: rgba(0,0,0,0.2);
+}
+
+.upload-area:hover {
+  border-color: var(--accent-green);
+  background: rgba(46, 204, 113, 0.05);
+}
+
+.supported-formats {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.secondary {
+  background: var(--bg-tertiary);
+  box-shadow: none;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+
+.secondary:hover {
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+}
+
+.recent-scans {
+  margin-top: 1.5rem;
+}
+
+.recent-scans h4 {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.scan-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--glass-border);
+}
+
+.scan-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.scan-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.scan-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.scan-result {
+  font-size: 0.8rem;
+  color: var(--accent-orange);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Market Prices */
+.prices-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prices-header {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding-bottom: 0.5rem;
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.price-row:last-child {
+  border-bottom: none;
+}
+
+.font-bold {
+  font-weight: 600;
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.trend.up { color: var(--accent-green); }
+.trend.down { color: var(--accent-red); }
+
+.market-footer {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: right;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 0.5rem;
+}
+
+/* Advisory Panel */
+.advice-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.advice-card {
+  padding: 1rem;
+  border-radius: 12px;
+  border-left: 4px solid transparent;
+  background: rgba(0,0,0,0.2);
+}
+
+.advice-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.advice-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.advice-card.priority {
+  border-left-color: var(--accent-orange);
+  background: linear-gradient(90deg, rgba(243, 156, 18, 0.05), transparent);
+}
+
+.advice-card.priority h4 { color: var(--accent-orange); }
+
+.advice-card.secondary-advice {
+  border-left-color: #3498db;
+  background: linear-gradient(90deg, rgba(52, 152, 219, 0.05), transparent);
+}
+.advice-card.secondary-advice h4 { color: #3498db; }
+
+.advice-card.market-insight {
+  border-left-color: var(--accent-green);
+  background: linear-gradient(90deg, rgba(46, 204, 113, 0.05), transparent);
+}
+.advice-card.market-insight h4 { color: var(--accent-green); }
